@@ -1,7 +1,7 @@
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   DEFAULT_INVENTORY,
   FLOOD_SCENARIOS,
@@ -252,7 +252,11 @@ async function startServer() {
   });
 }
 
-if (process.env.VERCEL !== '1') {
+const isDirectRun =
+  typeof process.argv[1] === 'string' &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isDirectRun && process.env.VERCEL !== '1') {
   startServer().catch((err) => {
     console.error('Failed to start server:', err);
     process.exit(1);
