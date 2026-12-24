@@ -1,0 +1,6 @@
+{
+  "name": "FloodSense AI",
+  "description": "Intelligent Flood Impact Analysis and Emergency Resource Allocation Using Linear Transformations and Rank-Nullity Theorem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
